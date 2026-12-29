@@ -10,6 +10,12 @@
 
 Rewind tracks changes in your project folder. Use the timeline to find an earlier version, compare it with the files on disk, and restore individual files or lines with a preview and undo. Your history stays on your computer. Basic tracking works without Git or an account.
 
+## See Rewind in 20 seconds
+
+![Two versions of Orbit side by side. Rewind restores only the background CSS, keeps the newer rounded button, and then undoes the restore.](docs/demo/restore/selective-restore.en.gif)
+
+[Watch the demo as an MP4](docs/demo/restore/selective-restore.en.mp4)
+
 ## Install
 
 **Rewind 1.0.0 · Windows x64**

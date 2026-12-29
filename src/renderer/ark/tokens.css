@@ -1,0 +1,414 @@
+:root {
+  --font-ui: "Inter Variable", "Segoe UI", sans-serif;
+  --font-code: "JetBrains Mono", monospace;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --body: 14px;
+  --heading: 17px;
+  --page: 24px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --r-xs: 6px;
+  --r: 9px;
+  --r-card: 13px;
+  --r-panel: 15px;
+  --r-modal: 18px;
+  --control: 34px;
+  --small: 28px;
+  --icon: 17px;
+  --icon-sm: 15px;
+  --top: 60px;
+  --row: 29px;
+  --ease: cubic-bezier(0.2, 0.7, 0.25, 1);
+  --hover-time: 120ms;
+  --panel-time: 190ms;
+  --menu-z: 80;
+  --notice-z: 100;
+  --left-size: clamp(222px, 18.3vw, 354px);
+  --right-size: clamp(288px, 24vw, 454px);
+  --rail-size: clamp(215px, 35vh, 410px);
+  --code-size: 13px;
+  --unit: 4px;
+  --radius: var(--r);
+}
+:root[data-ark="light"] {
+  color-scheme: light;
+  --bg: #f3f2fa;
+  --side: #eeedf7;
+  --panel: #fff;
+  --raised: #fcfbff;
+  --hover: #f0ecff;
+  --soft: #e8deff;
+  --line: #dfdceb;
+  --strong: #ccc6df;
+  --text: #171522;
+  --dim: #625e73;
+  --muted: #706a85;
+  --accent: #7134db;
+  --active: #6021c7;
+  --tint: #ede9fe;
+  --green: #057c5a;
+  --warning: #a85606;
+  --red: #c52b39;
+  --edge: #fffffff5;
+  --sheet: linear-gradient(145deg, #ffffffb8, #f5f2ffbd);
+  --wash: linear-gradient(126deg, #f6f4fc, #edeafb 58%, #f2effc);
+  --low: 0 2px 4px #3920800c, 0 4px 10px #3920800a;
+  --mid: 0 1px 2px #3e286212, 0 6px 16px #56398812;
+  --high: 0 16px 48px #30204e30, 0 2px 6px #3728531a;
+}
+:root[data-ark="dark"] {
+  color-scheme: dark;
+  --bg: #101014;
+  --side: #141419;
+  --panel: #19191f;
+  --raised: #202028;
+  --hover: #282732;
+  --soft: #35294d;
+  --line: #30303a;
+  --strong: #484655;
+  --text: #f4f3fa;
+  --dim: #b8b5c9;
+  --muted: #a19cb5;
+  --accent: #ae90ff;
+  --active: #c2aaff;
+  --tint: #30234a;
+  --green: #34d399;
+  --warning: #fbbf24;
+  --red: #fb7185;
+  --edge: #ffffff12;
+  --sheet: linear-gradient(145deg, #202028, #1a1a22);
+  --wash: linear-gradient(125deg, #15151c, #111117 60%, #181720);
+  --low: 0 2px 4px #0002;
+  --mid: 0 1px 2px #0003, 0 5px 16px #0002;
+  --high: 0 16px 44px #0006;
+}
+:root[data-effects="low"] {
+  --low: none;
+  --mid: none;
+  --sheet: var(--panel);
+  --wash: var(--bg);
+}
+:root[data-effects="off"] {
+  --low: none;
+  --mid: none;
+  --high: none;
+  --sheet: var(--panel);
+  --wash: var(--bg);
+}
+:root[data-density="compact"] {
+  --control: 30px;
+  --small: 25px;
+  --row: 25px;
+  --top: 52px;
+}
+:root[data-density="roomy"] {
+  --control: 38px;
+  --small: 32px;
+  --row: 33px;
+  --top: 66px;
+}
+:root[data-motion="off"] * {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+body {
+  font: var(--body) var(--font-ui);
+  color: var(--text);
+  background: var(--bg);
+}
+* {
+  scrollbar-color: var(--strong) transparent;
+  accent-color: var(--accent);
+}
+.shell {
+  background: var(--wash);
+  overflow: hidden;
+}
+button,
+input,
+textarea,
+select {
+  border-radius: var(--r);
+  font-size: var(--text-sm);
+}
+button,
+select {
+  transition:
+    background-color var(--hover-time) var(--ease),
+    color var(--hover-time) var(--ease),
+    box-shadow var(--hover-time) var(--ease),
+    transform 90ms;
+}
+button:not(.card):disabled {
+  opacity: 0.46;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+button.primary,
+.arkSegments button.current,
+.arkPlay {
+  color: #fff;
+  background: linear-gradient(175deg, #9455fc, #722ce5);
+  border: 1px solid #7836ea;
+  box-shadow:
+    inset 0 1px #ffffff42,
+    0 3px 7px #722ce52a;
+}
+button.primary:hover:not(:disabled),
+.arkSegments button.current:hover,
+.arkPlay:hover:not(:disabled) {
+  background: #6d28d9;
+  color: white;
+}
+button.danger {
+  background: #bd2438;
+  color: #fff;
+}
+select,
+input:not([type="checkbox"], [type="range"], [type="color"], [type="radio"]),
+textarea,
+.search {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.search input:not([type]) {
+  border: 0;
+  background: none;
+}
+select {
+  appearance: none;
+  padding: 6px 27px 6px 10px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1L6 6L11 1' fill='none' stroke='%238881a5' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-position: right 9px center;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
+select:hover {
+  border-color: var(--strong);
+}
+input[type="checkbox"] {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  border: 1px solid var(--strong);
+  background: var(--raised);
+  cursor: pointer;
+}
+input[type="checkbox"]:checked {
+  background: #7437dc;
+  border-color: #7437dc;
+}
+input[type="checkbox"]:checked:after {
+  content: "";
+  width: 7px;
+  height: 4px;
+  border: solid white;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg) translateY(-1px);
+}
+input[type="range"] {
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+input::placeholder {
+  color: var(--muted);
+}
+h1 {
+  font-size: var(--page);
+}
+h2,
+h3 {
+  font-size: var(--heading);
+  letter-spacing: -0.35px;
+}
+svg {
+  width: var(--icon);
+  height: var(--icon);
+  stroke-width: 1.85;
+}
+dialog,
+.floating,
+.branchMenu,
+.arkMenu {
+  border-radius: var(--r-card);
+  box-shadow: var(--high);
+  border: 1px solid var(--line);
+  background: var(--raised);
+  color: var(--text);
+}
+dialog {
+  border-radius: var(--r-modal);
+  animation: arkIn 190ms var(--ease);
+  max-height: 90vh;
+}
+dialog::backdrop {
+  background: #1916305c;
+}
+.arkMenu {
+  position: fixed;
+  z-index: var(--menu-z);
+  padding: 5px;
+  max-width: min(360px, 96vw);
+  min-width: 192px;
+  max-height: 85vh;
+  overflow: auto;
+  animation: arkIn 120ms var(--ease);
+}
+.arkMenu button {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: var(--control);
+  padding: 6px 10px;
+  gap: 10px;
+  color: var(--text);
+  white-space: normal;
+  text-align: left;
+}
+.arkMenu hr {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  margin: 4px;
+}
+.arkMenu kbd,
+.commands kbd {
+  font: 11px var(--font-code);
+  color: var(--muted);
+  margin-left: auto;
+}
+.arkIcon {
+  width: var(--control);
+  height: var(--control);
+  padding: 0;
+  flex: none;
+}
+.arkSegments {
+  display: flex;
+  padding: 3px;
+  gap: 2px;
+  align-items: center;
+  background: var(--sheet);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  box-shadow: var(--low);
+}
+.arkSegments button {
+  min-height: var(--small);
+  padding: 5px 10px;
+  color: var(--text);
+  font-weight: 550;
+  gap: 7px;
+}
+.arkBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--tint);
+  color: var(--accent);
+  padding: 4px 7px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+.arkToast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--notice-z);
+  border-radius: 10px;
+  box-shadow: var(--high);
+  background: var(--raised);
+  color: var(--text);
+  padding: 12px 18px;
+  max-width: 80vw;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  animation: appear 0.22s;
+}
+.arkToast.error {
+  color: var(--red);
+  margin: 0;
+}
+.arkSkeleton {
+  height: 13px;
+  margin: 12px;
+  background: var(--line);
+  border-radius: 5px;
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes arkIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.arkSwitch[role="switch"] {
+  background: var(--strong);
+  width: 36px;
+  height: 21px;
+  padding: 2px;
+  border-radius: 12px;
+  justify-content: flex-start;
+}
+.arkSwitch[aria-checked="true"] {
+  background: #793ce3;
+}
+.arkSwitch:after {
+  content: "";
+  background: white;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  box-shadow: var(--low);
+  transition: transform 0.15s;
+}
+.arkSwitch[aria-checked="true"]:after {
+  transform: translateX(15px);
+}
+.arkTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.arkTable td {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.arkTable td:last-child {
+  text-align: right;
+  font-family: var(--font-code);
+}

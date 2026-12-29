@@ -1,0 +1,304 @@
+.bottomDock {
+  grid-column: 1/-1;
+  grid-row: 2;
+  height: min(var(--bottom-size, var(--rail-size)), 46vh);
+  padding: 0 6px 6px;
+  box-shadow: var(--mid);
+  container-type: inline-size;
+}
+.bottomDock.codePanel {
+  height: min(var(--bottom-size, 213px), 40vh);
+}
+.bottomDock .reel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+  flex: 1;
+}
+.bottomDock .transport {
+  height: 46px;
+  flex: none;
+  gap: 5px;
+  border-bottom: 1px solid var(--line);
+  padding: 3px 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+.bottomDock .transport button {
+  color: var(--text);
+  flex: none;
+}
+.bottomDock .transport .arkPlay {
+  border-radius: 100%;
+  width: 36px;
+  height: 36px;
+  color: white;
+}
+.arkPlay svg {
+  fill: currentColor;
+}
+.bottomDock .transport select,
+.readTime {
+  padding: 6px 10px;
+  background-color: var(--raised);
+  font-size: 12px;
+  box-shadow: var(--low);
+  border-radius: 8px;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.bottomDock .transport .search {
+  max-width: 180px;
+  background: none;
+  border-color: transparent;
+  margin-left: auto;
+}
+.transport .search input {
+  padding: 0;
+  font-size: 12px;
+}
+.bottomDock .transport .search:focus-within {
+  background: var(--panel);
+}
+.bottomDock .transport select:last-of-type {
+  width: 160px;
+}
+.bottomDock .track {
+  display: flex;
+  position: relative;
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+  flex: 1;
+  height: auto;
+  overflow: auto hidden;
+  scrollbar-width: thin;
+}
+.spool {
+  position: relative;
+  flex: none;
+  min-width: 100%;
+}
+.ruler {
+  position: absolute;
+  height: 58px;
+  inset: 0 0 auto;
+  cursor: ew-resize;
+  touch-action: none;
+  font-variant-numeric: tabular-nums;
+}
+.ruler:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 7px;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0.69;
+}
+.ruler span {
+  position: absolute;
+  top: 7px;
+  bottom: 10px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 510;
+  color: var(--dim);
+}
+.ruler span:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 3px;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--muted) 0 1px,
+    transparent 1px 10%
+  );
+  opacity: 0.66;
+}
+.ruler i {
+  position: absolute;
+  top: 45px;
+  width: 9px;
+  height: 9px;
+  border-radius: 4px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--accent);
+  z-index: 1;
+}
+.ruler i:has(svg) {
+  width: 21px;
+  height: 21px;
+  top: 39px;
+  background: var(--soft);
+  border: 1px solid var(--accent);
+}
+.ruler i svg {
+  transform: rotate(-45deg);
+  margin: 2px 1px;
+}
+.needle {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  bottom: -9px;
+  background: #9040ff;
+  width: 3px;
+  box-shadow: 0 0 0 1px var(--raised);
+}
+.needle b {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  bottom: 100%;
+  padding: 3px 9px;
+  border-radius: 7px;
+  color: #271148;
+  background: #d3afff;
+  font-size: 12px;
+}
+.bottomDock .track .spool button {
+  position: absolute;
+  top: 66px;
+  bottom: 3px;
+  border: 1px solid var(--edge);
+  background: var(--sheet);
+  border-radius: 12px;
+  box-shadow: var(--low);
+  gap: 4px;
+  padding: 5px;
+  overflow: hidden;
+}
+.bottomDock .track .spool button:hover {
+  border-color: var(--strong);
+}
+.bottomDock .track .spool button.baseline {
+  border-color: var(--green);
+}
+.bottomDock .track .spool button.selected {
+  border: 2px solid var(--accent);
+  padding: 4px;
+  box-shadow: 0 2px 9px #7233ee36;
+  background: var(--tint);
+}
+.bottomDock .track button .thumb {
+  min-height: 0;
+  border-radius: 7px;
+  background: var(--raised);
+}
+.bottomDock .track button .thumb img {
+  object-fit: contain;
+}
+.bottomDock .track button span:not(.thumb) {
+  display: block;
+  font-size: 12px;
+  line-height: 23px;
+  padding: 0 3px;
+  flex: none;
+}
+.bottomDock .track button span b {
+  float: right;
+}
+.bottomDock .film .track button code {
+  display: none;
+}
+.deskRight:fullscreen {
+  background: var(--wash);
+  width: 100%;
+  height: 100%;
+}
+@container (max-width:910px) {
+  .bottomDock .transport {
+    gap: 1px;
+    padding: 2px;
+  }
+  .bottomDock .transport select:last-of-type {
+    width: 100px;
+  }
+  .bottomDock .transport .search {
+    min-width: 52px;
+  }
+  .bottomDock .transport .readTime {
+    display: none;
+  }
+}
+@media (max-height: 700px) {
+  .bottomDock .transport {
+    height: 39px;
+  }
+  .bottomDock .transport .arkPlay {
+    height: 32px;
+    width: 32px;
+  }
+  .bottomDock.codePanel {
+    height: min(var(--bottom-size, 192px), 38vh);
+  }
+}
+
+.bottomDock .transport .search {
+  margin-right: 0;
+}
+.bottomDock .transport select:last-of-type {
+  margin-left: 2px;
+}
+.bottomDock .track button span:not(.thumb) > span {
+  display: inline !important;
+  padding: 0 !important;
+}
+.bottomDock .track .spool button .thumb img {
+  object-fit: contain;
+  object-position: center;
+}
+.bottomDock .track .spool button .thumb {
+  max-height: 100%;
+}
+.bottomDock .track button .thumb:has(img[alt]) {
+  background: var(--side);
+}
+
+.bottomDock .track .spool button span:not(.thumb) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.bottomDock .track .spool button span:not(.thumb) > span {
+  display: block !important;
+  flex: 1;
+}
+.bottomDock .track .spool button span:not(.thumb) > b {
+  flex: none;
+}
+.bottomDock .track .spool button .thumb:has(img) {
+  background: color-mix(in srgb, var(--panel), transparent 25%);
+}
+.ruler .commitTick {
+  width: 19px;
+  height: 19px;
+  top: 39px;
+  background: var(--tint);
+  cursor: help;
+  z-index: 2;
+}
+.ruler .commitTick svg {
+  width: 13px;
+}
+.ruler .needle {
+  z-index: 3;
+}
+.ruler span.activeTime {
+  font-size: 0;
+}
+.ruler .sessionStart {
+  border-left: 1px dashed var(--strong);
+}
+.bottomDock .track .spool button:has(.thumb) {
+  container-type: inline-size;
+}
+@media (max-height: 540px) {
+  .bottomDock,
+  .bottomDock.codePanel {
+    min-height: 180px;
+  }
+}

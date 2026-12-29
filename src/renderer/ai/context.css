@@ -1,0 +1,619 @@
+.aiDesk,
+.aiCenter,
+.aiMain,
+.aiPreview,
+.network,
+.aiFoot,
+.aiForm {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.aiDesk,
+.aiBody,
+.aiCenter,
+.aiMain,
+.aiPreview,
+.network,
+.aiScroll,
+.graphCanvas,
+.aiPaper,
+.aiCode {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.aiDesk {
+  font-size: 13px;
+  gap: 8px;
+  padding: 8px 12px 12px;
+  overflow: hidden;
+}
+.aiBody {
+  display: flex;
+  gap: 10px;
+  overflow: hidden;
+}
+.aiCenter {
+  gap: 10px;
+}
+.aiDesk .resizable,
+.aiMain {
+  border-radius: var(--r-panel);
+  border: 1px solid var(--edge);
+  background: var(--sheet);
+  box-shadow: var(--low);
+  min-height: 0;
+}
+.aiDesk .componentsDock {
+  width: min(var(--components-size, 18vw), 27vw);
+  min-width: 214px;
+  padding: 10px;
+  gap: 10px;
+}
+.aiDesk .builderDock {
+  width: min(var(--builder-size, 23vw), 34vw);
+  min-width: 270px;
+  overflow: hidden;
+}
+.aiDesk .versionsDock {
+  height: min(var(--versions-size, 123px), 29vh);
+  padding: 10px 14px;
+  gap: 8px;
+}
+.aiRow {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-width: 0;
+}
+.aiRow.wrap {
+  flex-wrap: wrap;
+}
+.aiRow strong,
+.aiRow span,
+.aiRow b,
+.aiTree small,
+.aiRibbon b,
+.graphNode small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.aiRow strong {
+  flex: 1;
+}
+.aiDesk :is(h2, h3),
+.aiForm h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+  letter-spacing: -0.3px;
+}
+.aiDesk small,
+.aiForm small {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--dim);
+}
+.aiDesk button {
+  font-size: 13px;
+  padding: 6px 8px;
+  min-height: 28px;
+  gap: 6px;
+}
+.aiDesk :is(input:not([type="checkbox"]), select, textarea, .search) {
+  min-width: 0;
+  width: 100%;
+  font-size: 13px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.aiDesk select,
+.aiForm textarea,
+.aiForm input:not([type="checkbox"]) {
+  background-color: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 7px 10px;
+  color: var(--text);
+}
+.aiDesk .search input {
+  padding: 0 6px;
+  border: none;
+  background: none;
+}
+.aiDesk .aiTop {
+  padding: 0 4px;
+  gap: 6px;
+}
+.aiTop h2 {
+  margin-right: 12px;
+}
+.aiTop > svg,
+.aiFoot svg,
+.aiWarn svg,
+.versionsDock svg {
+  color: var(--accent);
+  vertical-align: middle;
+}
+.aiTop button,
+.aiDesk .aiModes button {
+  display: inline-flex;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.aiDesk .current,
+.aiTree .selected {
+  background: var(--tint);
+  color: var(--active);
+}
+.aiHeading {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+}
+.aiScroll,
+.aiPaper,
+.aiForm {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.aiTree .aiRow {
+  padding: 1px 2px;
+  border-radius: var(--r);
+  gap: 0;
+}
+.aiTree button:first-child,
+.graphNode span,
+.libraryItem button:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  justify-content: flex-start;
+}
+.aiTree button:first-child {
+  gap: 8px;
+  padding: 7px 4px;
+}
+.aiDesk svg {
+  flex-shrink: 0;
+}
+.aiTree button:first-child svg {
+  color: var(--accent);
+}
+.aiTree span > *,
+.graphNode span > * {
+  display: block;
+}
+.aiFoot {
+  padding: 10px 4px 2px;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+}
+.aiFoot small {
+  overflow-wrap: anywhere;
+}
+.aiMain {
+  overflow: hidden;
+  container-type: inline-size;
+}
+.aiMain:fullscreen {
+  background: var(--bg);
+  border-radius: 0;
+}
+.aiModes {
+  padding: 8px;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  overflow: auto;
+  flex: none;
+}
+.aiPath {
+  padding: 10px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.aiPath strong {
+  font: 12px var(--font-code);
+}
+.aiPaper {
+  padding: 18px 22px;
+  background: var(--panel);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.aiPaper pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.aiPaper p,
+.aiForm p {
+  color: var(--dim);
+  line-height: 1.6;
+}
+.aiPaper details,
+.revision {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.aiDesk summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.aiPaper details button {
+  display: block;
+}
+.aiCode {
+  background: var(--panel);
+  font-size: var(--code-size);
+}
+.aiCode .aiLine {
+  display: inline-block;
+  width: 36px;
+  color: var(--muted);
+  font-style: normal;
+  user-select: none;
+}
+.aiCode .plusLine {
+  background: #10b98118;
+}
+.aiCode .minusLine {
+  background: #ef444419;
+}
+.aiPlus {
+  color: var(--green);
+}
+.revision {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.aiRibbon {
+  display: flex;
+  gap: 10px;
+  overflow: auto;
+  flex: 1;
+}
+.aiRibbon button {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 4px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  flex-shrink: 0;
+  max-width: 260px;
+}
+.aiRibbon button.current {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+.aiRibbon b {
+  max-width: 100%;
+}
+.network > .aiRow,
+.aiPreview > .aiRow {
+  padding: 8px 12px;
+}
+.network .wrap {
+  padding-bottom: 0;
+}
+.network .aiRow :is(input, select),
+.aiPreview select {
+  width: auto;
+  max-width: 158px;
+}
+.network .tags button {
+  font-size: 12px;
+  min-height: 22px;
+  border-radius: 6px;
+  padding: 3px 7px;
+}
+.graphCanvas {
+  margin-top: 8px;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  background:
+    radial-gradient(var(--line) 1px, transparent 1px) 0 0/19px 19px,
+    var(--panel);
+}
+.plot {
+  position: absolute;
+  transform-origin: 0 0;
+  left: 0;
+  top: 0;
+}
+.aiDesk .graphNode {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 174px;
+  height: 60px;
+  border-radius: 11px;
+  border: 1px solid var(--strong);
+  box-shadow: var(--mid);
+  padding: 9px 12px;
+  background: var(--raised);
+  gap: 9px;
+  cursor: grab;
+}
+.graphNode svg {
+  color: var(--muted);
+  width: 20px;
+  height: 20px;
+}
+.graphNode[data-kind="component"] svg {
+  color: #5085ef;
+}
+.graphNode[data-kind="type"] svg {
+  color: #29a1d9;
+}
+.graphNode[data-kind="style"] svg {
+  color: var(--green);
+}
+.graphNode[data-kind="config"] svg {
+  color: var(--warning);
+}
+.aiDesk .graphNode.core {
+  background: var(--tint);
+  border-color: var(--accent);
+  color: var(--active);
+}
+.graphNode.core svg {
+  color: inherit;
+}
+.aiDesk .graphNode.chosen {
+  box-shadow:
+    0 0 0 3px var(--soft),
+    var(--mid);
+  border-color: var(--accent);
+}
+.aiForm {
+  gap: 10px;
+  padding: 14px;
+}
+.aiForm > * {
+  flex-shrink: 0;
+}
+.aiForm > label:not(.aiRow) {
+  font-weight: 600;
+  margin-top: 3px;
+}
+.aiForm textarea {
+  resize: vertical;
+  min-height: 68px;
+  font: 13px/1.5 var(--font-ui);
+}
+.aiForm label + small {
+  display: block;
+}
+.aiForm .aiRow label {
+  white-space: nowrap;
+}
+.aiForm .aiRow select {
+  flex: 1;
+}
+.aiForm .aiRow input[type="number"] {
+  width: 49%;
+}
+.aiForm .pinned {
+  margin-top: 6px;
+  min-height: 23px;
+}
+.pinned svg {
+  color: var(--accent);
+  width: 15px;
+}
+.builderDock .aiHeading {
+  padding: 9px 14px;
+  font-size: 15px;
+}
+.builderDock .aiFoot {
+  padding: 10px 14px;
+}
+.aiDesk .makePrompt {
+  height: 36px;
+}
+.aiFoot small svg,
+.aiWarn svg {
+  width: 15px;
+  margin-right: 3px;
+}
+.aiWarn {
+  font-size: 12px;
+  color: var(--dim);
+  margin: 0 12px 8px;
+}
+.aiPreview h3 {
+  flex: 1;
+}
+.aiPreview pre {
+  margin: 5px 0 18px;
+  font: 13px/1.65 var(--font-code);
+  padding: 10px 12px;
+  background: var(--side);
+  border-radius: var(--r);
+}
+.budget {
+  padding: 3px 0;
+  line-height: 1.6;
+}
+.budget .aiRow {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.aiDesk progress {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 9px;
+}
+.meterRow,
+.cost {
+  display: grid;
+  grid-template-columns: 1fr 32% 15%;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cost {
+  grid-template-columns: 1fr 18% 24%;
+}
+dialog:has(.aiForm) {
+  width: min(580px, 94vw);
+  padding: 18px;
+}
+dialog > .aiForm {
+  padding: 12px 0 0;
+  max-height: 68vh;
+}
+.libraryItem {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+.libraryItem button:nth-child(2) {
+  flex-direction: column;
+  align-items: flex-start;
+  white-space: normal;
+}
+@container (max-width:930px) {
+  .aiModes button:not(.current) span {
+    display: none;
+  }
+}
+@container (max-width:520px) {
+  .aiModes button span {
+    display: none;
+  }
+  .aiDesk .aiModes button {
+    padding: 5px;
+  }
+  .aiPaper {
+    padding: 10px;
+  }
+  .aiPath small {
+    display: none;
+  }
+}
+@media (max-width: 1450px) {
+  .projectBar .projectModes button {
+    padding-inline: 6px;
+  }
+  .projectBar .modes button {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 1290px) {
+  .projectBar .projectModes button span {
+    display: none;
+  }
+}
+@media (max-width: 1080px) {
+  .aiDesk {
+    padding: 6px;
+    gap: 5px;
+  }
+  .aiBody,
+  .aiCenter {
+    gap: 6px;
+  }
+  .aiDesk .versionsDock {
+    height: 100px;
+    padding: 6px 9px;
+  }
+  .aiDesk .aiTop button {
+    padding: 4px 6px;
+  }
+  .aiDesk .builderDock {
+    min-width: 245px;
+  }
+  .aiRow.aiTop {
+    overflow: auto;
+  }
+  .aiDesk h2 {
+    white-space: nowrap;
+  }
+}
+
+.aiDesk small,
+.aiForm small {
+  margin: 0;
+  letter-spacing: normal;
+  text-transform: none;
+  font-weight: 450;
+}
+.aiRow .spacer {
+  flex: 1;
+}
+.aiDesk .aiTop {
+  min-height: 32px;
+}
+.aiDesk .aiPath {
+  min-height: 36px;
+}
+.graphNode span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.aiDesk .versionsDock {
+  height: min(var(--versions-size, 114px), 29vh);
+}
+.aiRibbon button {
+  min-height: 50px;
+}
+.aiDesk .graphNode {
+  padding: 7px 10px;
+}
+.aiDesk .graphNode b {
+  font-size: 14px;
+}
+.aiDesk .componentsDock > .aiHeading button {
+  padding-inline: 6px;
+}
+.aiDesk .aiTree button:first-child {
+  color: var(--text);
+}
+.aiDesk .aiTree .selected button:first-child {
+  color: var(--active);
+}
+.aiTree .selected {
+  background: var(--soft);
+}
+.aiDesk .aiRow .aiPlus {
+  color: var(--green);
+}
+.aiRow > button {
+  flex-shrink: 0;
+}
+.aiTree .aiRow > button:first-child {
+  flex-shrink: 1;
+}
+@media (max-height: 820px) {
+  .aiDesk .versionsDock {
+    height: min(var(--versions-size, 102px), 26vh);
+    padding: 6px 12px;
+  }
+  .aiDesk .aiPath {
+    padding-block: 5px;
+  }
+  .aiDesk .aiModes {
+    padding: 5px;
+  }
+}
+@media (max-width: 1060px) {
+  .aiDesk .versionsDock {
+    padding: 6px;
+    gap: 4px;
+  }
+  .aiDesk .aiRibbon button {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+}

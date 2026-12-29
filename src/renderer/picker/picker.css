@@ -1,0 +1,452 @@
+.pickWork {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+}
+.pickLayer {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  outline: none !important;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+.pickBox,
+.pickRegion {
+  position: absolute;
+  pointer-events: none;
+  border: 1.5px solid #9958ff;
+  background: #8445ff1c;
+  box-shadow: 0 0 0 1px #fff9 inset;
+  transition: background 0.12s;
+}
+.pickBox.locked {
+  border: 2px solid #7c3aed;
+  background: #7c3aed24;
+}
+.pickRegion {
+  pointer-events: auto;
+  color: #fff;
+  text-shadow: 0 1px 3px #000;
+  overflow: hidden;
+}
+.pickTip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  max-width: 230px;
+  background: #241d37;
+  color: white;
+  padding: 6px 9px;
+  border-radius: 6px;
+  box-shadow: var(--mid);
+  font-size: 12px;
+}
+.pickTip b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pickTip span {
+  font: 11px var(--font-code);
+  color: #e2d7ff;
+}
+.pickCrumbs,
+.pickActions,
+.pickName,
+.pickHead,
+.pickReason,
+.pickList,
+.pickStatus {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.pickCrumbs {
+  min-height: 31px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 0 4px;
+  flex: none;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.pickCrumbs button,
+.pickPanel button {
+  padding: 5px 7px;
+  font-size: 12px;
+  gap: 6px;
+  min-height: 27px;
+}
+.pickCrumbs button {
+  flex: none;
+}
+.pickCrumbs svg,
+.pickPanel svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.shell .deskRight:has(.isPicking) > .rightDock {
+  display: none;
+}
+.shell .deskRight .pickDock {
+  display: flex;
+  position: relative;
+  inset: auto;
+  min-width: 270px;
+  width: clamp(270px, var(--right-size), 31vw);
+  background: var(--sheet);
+  border-radius: var(--r-card);
+  padding: 0;
+}
+.isPicking:fullscreen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.pickPanel {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-size: 13px;
+  scrollbar-width: thin;
+}
+.pickPanel > div,
+.pickPanel > details {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.pickHead {
+  position: sticky;
+  top: 0;
+  background: var(--raised);
+  z-index: 1;
+  font-size: 15px;
+  gap: 9px;
+}
+.pickHead > svg,
+.pickGuide > svg,
+.pickStatus b,
+.pickOpen svg,
+.pickTrace svg,
+.pickToggle svg {
+  color: var(--accent);
+}
+.pickHead button,
+.pickName button,
+.pickHistory span {
+  margin-left: auto;
+}
+.pickPanel p,
+.manualPicker p {
+  margin: 5px 0;
+  color: var(--dim);
+}
+.pickPanel .pickGuide {
+  padding: 20px;
+  border: 0;
+}
+.pickGuide > svg {
+  width: 32px;
+  height: 32px;
+}
+.pickGuide h3 {
+  margin: 8px 0;
+  font-size: 17px;
+}
+.pickGuide p:first-of-type {
+  margin: 10px 0 20px;
+}
+.pickName b {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+.pickPanel code {
+  font: 12px var(--font-code);
+  color: var(--dim);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.pickPanel summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.pickPanel details[open] summary {
+  margin-bottom: 8px;
+}
+.pickPanel pre {
+  font: 12px/1.6 var(--font-code);
+  white-space: pre-wrap;
+}
+.pickStatus {
+  font-size: 12px;
+  gap: 8px;
+}
+.pickStatus b,
+.pickReason span {
+  background: var(--tint);
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+.pickReason,
+.pickActions,
+.pickList {
+  flex-wrap: wrap;
+}
+.pickReason {
+  margin: 7px 0;
+}
+.pickReason span {
+  background: var(--hover);
+  color: var(--dim);
+}
+.pickAlternatives {
+  max-height: 92px;
+  overflow: auto;
+}
+.pickTools,
+.pickHistory,
+.manualPicker,
+.regionCompare {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pickTools button,
+.pickPanel details button {
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.pickPanel .primary {
+  justify-content: center;
+  min-height: 34px;
+}
+.pickPanel select {
+  width: 100%;
+  font-size: 12px;
+  margin: 4px 0;
+}
+.pickDate,
+.pickTools label {
+  color: var(--dim);
+  font-size: 12px;
+}
+.pickHistory {
+  gap: 3px;
+  max-height: 170px;
+  overflow: auto;
+}
+.pickLinked {
+  box-shadow: 0 0 0 2px var(--accent) inset !important;
+}
+.pickLinked:after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 1px solid var(--panel);
+}
+.manualPicker > div {
+  height: min(38vh, 330px);
+  overflow: auto;
+}
+.manualPicker > div button {
+  justify-content: flex-start;
+  display: flex;
+  width: 100%;
+  gap: 10px;
+}
+.manualPicker code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+dialog:has(.regionCompare) {
+  width: min(1100px, 94vw);
+  max-width: 94vw;
+}
+.regionCompare {
+  height: min(680px, 74vh);
+  gap: 12px;
+}
+.regionCompare .stage {
+  min-height: 0;
+  border-radius: 10px;
+  overflow: auto;
+}
+.regionCompare .pickActions {
+  gap: 16px;
+  flex: none;
+}
+.cropSpace {
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.regionCompare .viewport {
+  background: var(--bg);
+}
+.regionCompare .half {
+  width: 50%;
+  overflow: hidden;
+}
+@media (max-width: 1119px) {
+  .shell .desk:has(.isPicking) > .leftDock {
+    display: none;
+  }
+  .deskRight:has(.isPicking) {
+    column-gap: 6px;
+  }
+}
+
+.pickWork .stage {
+  min-height: 0;
+}
+.pickPanel .pickTools label {
+  display: block;
+}
+.pickPanel .pickHead {
+  background: var(--panel);
+}
+.pickPanel button {
+  max-width: 100%;
+}
+.pickPanel .pickName code {
+  flex: 1;
+}
+.shell .deskRight .visual.isPicking .rightDock.pickDock {
+  display: flex;
+}
+.pickWork .pickCrumbs button:last-child {
+  color: var(--accent);
+}
+.visualPane .vbar.profileBar .pickToggle {
+  color: var(--accent);
+  border: 1px solid var(--line);
+  background: var(--raised);
+}
+.visualPane .vbar.profileBar .pickToggle.current {
+  background: var(--accent);
+}
+.visualPane .vbar.profileBar .pickToggle.current svg {
+  color: var(--panel);
+}
+.visualPane .vbar.profileBar .pickToggle:hover {
+  border-color: var(--accent);
+}
+.visualPane .vbar.profileBar:has(.pickToggle) select:first-child {
+  width: clamp(54px, 8cqw, 136px);
+}
+.visualPane .vbar.profileBar:has(.pickToggle) select:nth-child(2) {
+  min-width: min(230px, 71cqw);
+  width: 230px;
+  max-width: 100%;
+}
+@container (max-width:890px) {
+  .visualPane .profileBar:has(.pickToggle) span {
+    display: none;
+  }
+  .mode-timeline .visualPane .profileBar:has(.pickToggle) {
+    gap: 2px;
+  }
+  .mode-timeline .visualPane .profileBar:has(.pickToggle) button {
+    padding-inline: 4px;
+  }
+}
+@container (max-width:780px) {
+  .mode-timeline .visualPane:has(.pickToggle) .stagebar {
+    position: static;
+    background: var(--sheet) !important;
+    box-shadow: var(--low) !important;
+  }
+}
+@container (max-width:560px) {
+  .mode-timeline .visualPane:has(.pickToggle) .vnav {
+    position: static;
+    order: 0;
+  }
+  .mode-timeline .visualPane .vbar.profileBar:has(.pickToggle) {
+    padding-right: 0 !important;
+  }
+}
+@media (max-height: 700px) {
+  .isPicking .bottomDock {
+    max-height: 31vh;
+  }
+  .pickPanel > div,
+  .pickPanel > details {
+    padding: 7px 10px;
+  }
+  .isPicking .visualPane .pickWork .viewport {
+    min-height: 65px;
+  }
+}
+.pickPanel .pickHistory button {
+  display: flex;
+  flex: none;
+  width: 100%;
+  align-items: center;
+}
+.pickTools .pickDate {
+  color: var(--dim);
+}
+
+.pickTools .lastKnown {
+  font-size: 12px;
+  color: var(--dim);
+  margin: 0;
+}
+.pickHistory button time {
+  font-size: 11px;
+  color: var(--dim);
+}
+.pickTrace {
+  scroll-margin-top: 54px;
+}
+
+@container (min-width:561px) and (max-width:780px) {
+  .mode-timeline .visualPane:has(.pickToggle) .vnav {
+    position: absolute;
+    right: 9px;
+    top: 6px;
+    gap: 0;
+  }
+  .mode-timeline .visualPane:has(.pickToggle) .vnav button {
+    padding-inline: 4px;
+  }
+  .mode-timeline .visualPane .vbar.profileBar:has(.pickToggle) {
+    padding-right: 144px !important;
+    gap: 2px;
+  }
+}
+.pickCrumbs button {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pickCrumbs button svg {
+  flex: none;
+}
+.pickCrumbs {
+  scrollbar-width: none;
+}

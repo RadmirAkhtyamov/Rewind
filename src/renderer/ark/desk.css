@@ -1,0 +1,1396 @@
+.inProject > aside,
+.smallActions {
+  display: none;
+}
+.shell .projectBar {
+  height: var(--top);
+  padding: 0 1.4vw;
+  gap: clamp(4px, 0.75vw, 16px);
+  background: var(--sheet);
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  box-shadow: 0 2px 6px #372b8610;
+  z-index: 3;
+  overflow: visible;
+}
+.projectBar button {
+  color: var(--text);
+  font-size: clamp(13px, 0.95vw, 16px);
+  gap: 8px;
+  flex-shrink: 0;
+  font-weight: 550;
+}
+.projectBar .backHome {
+  font-size: clamp(17px, 1.35vw, 23px);
+  letter-spacing: -0.7px;
+  gap: 12px;
+  padding: 3px 1.4vw 3px 0;
+  border-right: 1px solid var(--strong);
+  border-radius: 0;
+}
+.backHome svg {
+  width: 37px;
+  height: 37px;
+  color: #8b4af7;
+}
+.projectBar .switchProject {
+  flex: 1;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding-inline: 4px;
+  font-size: clamp(15px, 1.3vw, 23px);
+  letter-spacing: -0.4px;
+}
+.projectBar .switchProject b {
+  flex: initial;
+  min-width: 0;
+  max-width: 22vw;
+}
+.projectBar .modes {
+  flex: none;
+  padding: 2px;
+  box-shadow: var(--mid);
+  margin-right: auto;
+}
+.projectBar .modes button {
+  padding: 8px clamp(13px, 1.55vw, 34px);
+  height: calc(var(--top) - 24px);
+}
+.projectBar .modes svg,
+.projectBar .projectModes svg,
+.newShot svg {
+  width: 20px;
+  height: 20px;
+}
+.projectBar .projectModes {
+  background: none;
+  border: none;
+  gap: 0.45vw;
+  flex: none;
+  margin: 0 0 0 1vw;
+  padding: 0;
+  display: flex;
+}
+.projectBar .projectModes button {
+  padding: 8px 0.78vw;
+}
+.projectBar .newShot {
+  font-size: 13px;
+  font-weight: 580;
+  min-height: 36px;
+  padding: 7px 14px;
+}
+.projectBar .ok {
+  position: fixed;
+  right: 16px;
+  top: 66px;
+  background: var(--raised);
+  border-radius: 9px;
+  padding: 8px;
+  box-shadow: var(--mid);
+}
+.saveShot {
+  display: flex;
+  gap: 8px;
+  padding: 16px 0;
+}
+.saveShot input {
+  flex: 1;
+  padding: 8px;
+}
+.shell .timeline {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  position: relative;
+}
+.desk,
+.deskRight,
+.resizable,
+.visualPane,
+.canvas {
+  min-height: 0;
+  min-width: 0;
+}
+.desk {
+  flex: 1;
+  display: flex;
+}
+.desk.mirror {
+  flex-direction: row-reverse;
+}
+.deskRight {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 12px 12px 12px 8px;
+  position: relative;
+}
+.deskRight:not(:has(.rightDock)),
+.deskRight.mode-gallery,
+.zen .deskRight {
+  column-gap: 0;
+}
+.deskRight:not(:has(.bottomDock)),
+.noRail .deskRight,
+.zen .deskRight {
+  row-gap: 0;
+}
+.resizable {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+}
+.grip {
+  position: absolute;
+  z-index: 5;
+  touch-action: none;
+  border-radius: 6px;
+  transition: background 0.12s;
+}
+.grip.x {
+  width: 6px;
+  right: -5px;
+  inset-block: 4px;
+  cursor: col-resize;
+}
+.grip.x.reverse {
+  left: -6px;
+  right: auto;
+}
+.grip.y {
+  height: 6px;
+  top: -8px;
+  inset-inline: 5px;
+  cursor: row-resize;
+}
+.grip:hover,
+.grip:active {
+  background: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+.leftDock {
+  width: min(var(--left-size), 32vw);
+  border-right: 1px solid var(--strong);
+  padding: 12px 10px 16px 14px;
+  background: color-mix(in srgb, var(--raised) 28%, transparent);
+  gap: 7px;
+}
+.mirror .leftDock {
+  border-left: 1px solid var(--line);
+  border-right: 0;
+}
+.treeHead,
+.tracking,
+.rightDock,
+.visualPane,
+.canvas,
+.bottomDock,
+.sourceMeta,
+.fileTabs > div {
+  border: 1px solid var(--edge);
+  background: var(--sheet);
+  box-shadow: var(--low);
+  border-radius: var(--r-card);
+}
+.treeHead,
+.tracking {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 4px 8px;
+  gap: 6px;
+}
+.treeHead b {
+  font-size: var(--heading);
+  margin-right: auto;
+  letter-spacing: -0.45px;
+}
+.treeHead button {
+  padding: 5px;
+  gap: 0;
+}
+.tracking {
+  justify-content: flex-start;
+  padding-inline: 12px;
+  color: var(--text);
+  gap: 9px;
+}
+.desk i.live,
+.tracking i,
+.insTitle i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted);
+  flex: none;
+}
+.desk i.live {
+  background: #10cf91;
+  box-shadow: 0 0 0 1px var(--edge);
+}
+.leftDock .files {
+  background: none;
+  resize: none;
+  max-width: none;
+  width: 100%;
+  border: 0;
+  flex: 1;
+  min-height: 0;
+}
+.leftDock .files .strip {
+  border-radius: 8px;
+  font-size: 12px;
+}
+.treeView {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  outline: none !important;
+}
+.treeView button {
+  position: absolute;
+  width: 100%;
+  height: var(--row);
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 0 6px;
+  border-radius: 7px;
+  font-size: clamp(13px, 0.92vw, 15px);
+  color: var(--text);
+  letter-spacing: -0.2px;
+  font-weight: 485;
+}
+.treeView button span,
+.fileTabs span,
+.insName b,
+.insTitle h2,
+.miniDiff code,
+.sourceMeta code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.treeView button[aria-selected="true"] {
+  background: color-mix(in srgb, var(--soft), var(--accent) 13%);
+}
+.treeView:focus .cursor {
+  border-color: var(--accent);
+}
+.treeView i {
+  position: absolute;
+  left: 5px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 8px,
+    var(--line) 8px 9px,
+    transparent 9px 18px
+  );
+  pointer-events: none;
+}
+.treeView em {
+  color: var(--text);
+  font-size: 11px;
+}
+.treeView svg,
+.fileGlyph {
+  color: var(--accent);
+  width: 18px;
+  height: 18px;
+}
+.treeView .twisty {
+  width: 13px;
+  color: var(--text);
+}
+.treeView .ext-css,
+.ext-md {
+  color: #6964ef;
+}
+.treeView :is(.ext-json, .ext-js) {
+  color: var(--warning);
+}
+.deskRight > .visual:not(:fullscreen) {
+  display: contents;
+}
+.visualPane,
+.canvas {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  grid-area: 1/1;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.visualPane {
+  padding: 5px 8px 6px;
+  gap: 5px;
+  background: color-mix(in srgb, var(--raised) 24%, transparent);
+  box-shadow: var(--mid);
+}
+.visual:fullscreen .visualPane {
+  flex: 1;
+}
+.visualPane > .vbar,
+.visualPane .stagebar {
+  padding: 4px;
+  gap: 4px;
+  min-height: 35px;
+  background: var(--sheet);
+  box-shadow: var(--low);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  flex: none;
+}
+.visualPane .vbar button,
+.visualPane .vbar select {
+  padding: 5px 7px;
+  font-size: 12px;
+  gap: 5px;
+  color: var(--text);
+  font-weight: 550;
+}
+.visualPane .vnav {
+  order: 0;
+}
+.visualPane .vnav span {
+  margin-right: auto;
+}
+.visualPane .visualWork {
+  flex: 1;
+  min-height: 0;
+  border: none;
+  overflow: auto;
+}
+.visualPane .stage {
+  background: transparent;
+  gap: 5px;
+}
+.visualPane .stagebar {
+  justify-content: flex-end;
+}
+.visualPane .stagebar code,
+.visualPane .profileBar code {
+  display: none;
+}
+.visualPane .profileBar select {
+  min-width: 55px;
+  max-width: 38%;
+  box-shadow: var(--low);
+}
+.visualPane .profileBar span {
+  font-size: 12px;
+  color: var(--text);
+  margin-left: 5px;
+}
+.visualPane .profileBar button {
+  padding-inline: 6px;
+}
+.visualPane .meter {
+  border-radius: 8px;
+}
+.visualPane .viewport {
+  border-radius: 6px;
+  min-height: 93px;
+}
+.mode-timeline .visualPane:has(.profileBar) .vnav,
+.mode-compare .visualPane:has(.profileBar) .vnav {
+  position: absolute;
+  right: 9px;
+  top: 6px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  z-index: 2;
+  min-height: 30px;
+}
+
+.visualPane:has(.profileBar) .vnav span:not(.minus) {
+  display: none;
+}
+.visualPane:has(.profileBar) .vnav span.minus {
+  position: absolute;
+  top: 40px;
+  right: 5px;
+  background: var(--raised);
+  padding: 5px;
+  border-radius: 7px;
+}
+.visualPane .profileBar {
+  padding-right: 183px;
+}
+.visualPane .profileBar select:nth-child(2) {
+  min-width: min(183px, 35cqw);
+}
+@container (min-width:820px) {
+  .mode-timeline .stagebar {
+    position: absolute;
+    right: 187px;
+    top: 6px;
+    z-index: 1;
+    box-shadow: none !important;
+    border: none !important;
+    background: none !important;
+  }
+
+  .mode-timeline .profileBar {
+    padding-right: 410px;
+  }
+}
+.rightDock {
+  width: min(var(--right-size), 31vw);
+  grid-area: 1/2;
+  box-shadow: var(--mid);
+}
+.inspect {
+  padding: 8px 15px 14px;
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  font-size: 13px;
+}
+.insTitle,
+.insName,
+.inspect summary,
+.meta span,
+.miniDiff > div,
+.sourceMeta,
+.fileTabs,
+.fileTabs > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.insTitle {
+  height: 48px;
+  gap: 5px;
+}
+.insTitle h2 {
+  flex: 1;
+  margin: 0;
+  font-size: clamp(16px, 1.2vw, 21px);
+}
+.insTitle span {
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.insTitle button {
+  padding: 4px;
+}
+.insTitle,
+.insName,
+.inspect details,
+.meta {
+  border-bottom: 1px solid var(--line);
+}
+.inspect button.insName {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 11px 1px;
+  border-radius: 0;
+  color: var(--text);
+}
+.insName span {
+  margin-left: auto;
+}
+.insName b {
+  font-size: 14px;
+  font-weight: 570;
+}
+.inspect details {
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+.inspect summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 550;
+}
+.inspect summary svg:last-child {
+  margin-left: auto;
+  transform: rotate(-90deg);
+}
+.inspect details[open] summary svg:last-child {
+  transform: none;
+}
+.inspect details button {
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  justify-content: flex-start;
+}
+.inspect details > code {
+  display: block;
+  color: var(--dim);
+  font-size: 12px;
+  margin: 6px 0;
+  user-select: text;
+}
+.miniDiff {
+  margin: 12px 0 4px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.miniDiff > div {
+  gap: 7px;
+  background: color-mix(in srgb, var(--green) 14%, var(--raised));
+  font-size: 12px;
+}
+.miniDiff > .minusLine {
+  background: color-mix(in srgb, var(--red) 15%, var(--raised));
+}
+.miniDiff em {
+  background: var(--side);
+  margin: 0;
+  padding: 8px;
+  color: var(--dim);
+  text-align: right;
+  min-width: 31px;
+}
+.miniDiff code {
+  font: 12px var(--font-code);
+  user-select: text;
+}
+.meta {
+  display: grid;
+  grid-template-columns: 37% 1fr;
+  gap: 12px;
+  padding: 15px 0;
+  align-items: center;
+}
+.meta b,
+.meta code {
+  font-weight: 540;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.meta span {
+  color: var(--dim);
+}
+.restoreMenu {
+  width: 100%;
+  border: 1px solid var(--accent);
+  margin: 16px 0 8px;
+  color: var(--text);
+  font-weight: 580;
+  min-height: 38px;
+}
+.arkMenu select {
+  width: 100%;
+}
+.fileTabs {
+  overflow-x: auto;
+  gap: 4px;
+  flex: none;
+  padding: 1px 3px;
+  height: 34px;
+}
+.fileTabs > div {
+  border-radius: 8px;
+  gap: 0;
+  box-shadow: none;
+  flex: none;
+  min-width: 0;
+}
+.fileTabs > div.current {
+  background: var(--soft);
+  border-color: var(--strong);
+}
+.fileTabs span {
+  max-width: 120px;
+}
+.fileTabs button {
+  padding: 5px;
+  font-size: 12px;
+  gap: 4px;
+  color: var(--text);
+}
+.fileTabs svg {
+  width: 14px;
+  height: 14px;
+}
+.canvas .strip {
+  flex: none;
+  overflow: auto;
+}
+.sourceMeta {
+  padding: 8px 12px;
+  font-size: 12px;
+  border-radius: 0;
+  justify-content: space-between;
+}
+.sourceView {
+  margin: 0;
+  padding: 12px 16px;
+  overflow: auto;
+  flex: 1;
+  user-select: text;
+  line-height: 1.6;
+  background: var(--raised);
+}
+.sourceView code,
+.viewer pre,
+.viewer pre code {
+  font: var(--code-size)/1.65 var(--font-code);
+}
+.zen :is(.leftDock, .rightDock, .bottomDock),
+.noRail .bottomDock {
+  display: none;
+}
+@media (max-width: 1250px) {
+  .projectBar .projectModes span {
+    display: none;
+  }
+  .projectBar .backHome {
+    padding-right: 10px;
+  }
+  .deskRight {
+    padding: 7px;
+    gap: 8px;
+  }
+  .leftDock {
+    padding: 7px;
+  }
+  .inspect {
+    padding: 6px 10px;
+  }
+  .projectBar .modes button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 1119px) {
+  .shell:not(.forceRight) .rightDock {
+    display: none;
+  }
+  .forceRight .rightDock {
+    position: absolute;
+    z-index: 6;
+    top: 6px;
+    bottom: 6px;
+    right: 6px;
+    min-width: 290px;
+    background: var(--raised);
+    box-shadow: var(--high);
+  }
+  .deskRight {
+    column-gap: 0;
+  }
+  .projectBar .projectModes {
+    display: none;
+  }
+  .smallActions {
+    display: block;
+  }
+  .projectBar .newShot span {
+    display: none;
+  }
+  .leftDock {
+    width: min(var(--left-size), 25vw);
+  }
+}
+@media (max-width: 850px) {
+  .projectBar .backHome strong,
+  .projectBar .modes span {
+    display: none;
+  }
+  .shell .projectBar {
+    height: 48px;
+  }
+  .leftDock {
+    width: 180px;
+  }
+}
+@container (max-width:620px) {
+  .visualPane .profileBar {
+    padding-right: 0;
+  }
+  .visualPane:has(.profileBar) .vnav {
+    position: static !important;
+  }
+  .visualPane .profileBar select:nth-child(2) {
+    min-width: 140px;
+  }
+  .visualPane .profileBar span,
+  .insTitle span {
+    display: none;
+  }
+}
+
+.sourceView,
+.sourceView code,
+.sourceView code * {
+  white-space: pre !important;
+  overflow-wrap: normal;
+  max-width: none;
+  overflow: visible;
+  text-overflow: clip;
+}
+.sourceView {
+  overflow: auto;
+  tab-size: 2;
+}
+.shell .projectBar .newShot {
+  color: white;
+}
+.visualPane:has(.profileBar) .vnav span:empty {
+  display: none;
+}
+
+.shell:not(.inProject) header {
+  height: var(--top);
+  font-size: var(--page);
+  border: 0;
+  padding: 16px 30px 0;
+}
+.shell aside {
+  background: var(--sheet);
+  border-color: var(--line);
+}
+.shell .brand {
+  height: var(--top);
+  font-size: 19px;
+}
+.shell aside .current {
+  color: var(--active);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.catalog .tools .search,
+.commands .search,
+.settingsPage .search {
+  padding: 0 10px;
+  box-shadow: var(--low);
+  height: 38px;
+  min-width: 0;
+}
+.search input {
+  min-width: 0;
+  flex: 1;
+}
+.catalog article .card {
+  border-radius: var(--r-card);
+  padding: 16px;
+  box-shadow: var(--low);
+  border-color: var(--edge);
+  background: var(--sheet);
+  color: var(--text);
+  gap: 10px;
+  height: 100%;
+}
+.catalog article .card:hover {
+  border-color: var(--strong);
+  box-shadow: var(--mid);
+}
+.catalog .grid .card > .thumb {
+  margin: -10px -10px 6px;
+  width: calc(100% + 20px);
+  border-radius: 10px;
+  aspect-ratio: 16/9;
+  background: var(--side);
+  overflow: hidden;
+}
+.grid .card > .thumb img {
+  object-fit: cover;
+}
+.grid .card .title {
+  padding-right: 60px;
+  font-size: 17px;
+}
+.grid .card:has(.thumb) .title {
+  padding-right: 0;
+}
+.catalog .cardMenu,
+.catalog .star {
+  position: absolute;
+  top: 11px;
+  right: 9px;
+  padding: 6px;
+  z-index: 1;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.catalog .cardMenu {
+  right: 45px;
+}
+.catalog .rows .card {
+  padding-right: 87px;
+}
+.catalog .card .stats {
+  color: var(--dim);
+  font-size: 12px;
+}
+.welcome .art {
+  color: var(--accent);
+  height: auto;
+  width: min(35%, 310px);
+}
+.overview,
+.branches,
+.studio,
+.prefs,
+.catalog {
+  scrollbar-gutter: stable;
+}
+.shell .overview .cover,
+.shell .variantCard,
+.shell .photo,
+.shell .screen6,
+.shell .refDiff,
+.shell .eventInfo,
+.shell .studio .source6,
+.shell .studio .right6,
+.shell .gallery .photo {
+  border-radius: var(--r-card);
+  border-color: var(--edge);
+  box-shadow: var(--low);
+}
+.shell .branches,
+.shell .studio,
+.shell .overview {
+  background: transparent;
+}
+.shell :is(.vbar, .tools, .row6, .diffTools) button.current {
+  color: var(--active);
+  background: var(--soft);
+}
+.shell .prefs:not(.settingsPage .prefs) {
+  margin: 16px 28px;
+  border-radius: var(--r-panel);
+  background: var(--sheet);
+  width: min(780px, calc(100% - 56px));
+}
+.settingsPage {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 20px 24px;
+  gap: 20px;
+}
+.settingsPage nav {
+  flex: none;
+  width: 212px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.settingsPage nav button {
+  justify-content: flex-start;
+  padding: 10px;
+  font-size: 13px;
+}
+.settingsPage nav label {
+  flex: none;
+  margin-bottom: 12px;
+}
+.settingsPage .prefs {
+  flex: 1;
+  padding: 20px 24px;
+  background: var(--sheet);
+  border-radius: 16px;
+  border: 1px solid var(--edge);
+  box-shadow: var(--mid);
+  overflow: auto;
+  min-width: 0;
+}
+.settingsPage .prefs label {
+  padding: 12px 0;
+  flex-wrap: wrap;
+}
+.prefs .arkRadioGroup {
+  margin: 0;
+  padding: 12px 0;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.arkRadioGroup legend {
+  float: inline-start;
+  padding: 7px 12px 7px 0;
+}
+.arkRadioOptions {
+  float: inline-end;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.settingsPage .prefs .arkRadioOptions label {
+  position: relative;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+.arkRadioOptions input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+.arkRadioOptions span {
+  padding: 5px 10px;
+  min-height: var(--small);
+  border: 1px solid transparent;
+  border-radius: var(--r);
+  font-weight: 550;
+}
+.arkRadioOptions input:checked + span {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.arkRadioOptions input:focus-visible + span {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+.settingsPage small {
+  display: block;
+  color: var(--dim);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+  font-size: 12px;
+  margin: 5px 0;
+}
+.settingsPage h3:first-child {
+  margin-top: 0;
+}
+.settingsPage .prefs > button {
+  margin: 8px 0;
+  color: var(--accent);
+}
+.noneFound:not(:only-child) {
+  display: none;
+}
+.commands {
+  padding-top: 10px;
+  min-width: min(470px, 74vw);
+}
+.commands > div {
+  max-height: 52vh;
+  overflow: auto;
+  margin-top: 12px;
+}
+.commands button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 10px;
+  color: var(--text);
+}
+.commands span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 950px) {
+  .settingsPage {
+    padding: 10px;
+    gap: 10px;
+  }
+  .settingsPage nav {
+    width: 175px;
+  }
+  .settingsPage .prefs {
+    padding: 14px;
+  }
+}
+
+.bottomDock .track button span:not(.thumb) > span {
+  display: inline !important;
+  padding: 0 !important;
+}
+.visualPane:has(.profileBar) .vnav span:not(.minus) {
+  display: none;
+}
+@container (min-width:700px) and (max-width:819px) {
+  .mode-timeline .stagebar {
+    position: absolute;
+    right: 175px;
+    top: 6px;
+    z-index: 1;
+    box-shadow: none !important;
+    border: none !important;
+    background: none !important;
+  }
+
+  .mode-timeline .profileBar {
+    padding-right: 365px;
+    gap: 1px;
+  }
+  .mode-timeline .profileBar button {
+    padding-inline: 3px;
+  }
+  .mode-timeline .stagebar button {
+    padding-inline: 4px;
+  }
+  .mode-timeline .profileBar span {
+    display: none;
+  }
+}
+@media (max-width: 600px), (max-height: 385px) {
+  .shell {
+    zoom: 0.5;
+    height: 200vh;
+  }
+  .bottomDock,
+  .bottomDock.codePanel {
+    max-height: 72vh;
+    height: 65vh;
+  }
+  .leftDock {
+    width: 190px;
+  }
+}
+@media (max-width: 1119px) {
+  .deskRight .rightDock {
+    display: flex;
+  }
+  .zen .deskRight .rightDock {
+    display: none;
+  }
+}
+
+.commands .search,
+.settingsPage .search {
+  width: 100%;
+}
+.bottomDock .track .spool button span:not(.thumb) {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bottomDock .track .spool button span b {
+  float: none;
+  margin-left: 4px;
+}
+
+.gitDock {
+  width: var(--git-size, clamp(170px, 20%, 295px));
+  max-width: 35%;
+}
+.gitDock .branchSide {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  resize: none;
+  flex: 1;
+  background: var(--sheet);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: var(--low);
+}
+.studio .desk6 {
+  display: flex;
+  gap: 7px;
+  padding: 6px 8px;
+}
+.studio .stage6 {
+  flex: 1;
+  min-width: 0;
+}
+.studioLeftDock {
+  width: min(30vw, var(--studioLeft-size, clamp(174px, 16vw, 258px)));
+}
+.studioRightDock {
+  width: min(32vw, var(--studioRight-size, clamp(210px, 19vw, 300px)));
+}
+.studio .desk6 .fold {
+  display: none;
+}
+.studio .desk6 :is(.source6, .inspect6) {
+  flex: 1;
+  background: var(--sheet);
+  border: 1px solid var(--edge);
+  box-shadow: var(--low);
+  border-radius: 12px;
+}
+.studio .top6 {
+  flex-wrap: wrap;
+}
+@media (max-width: 1050px) {
+  .studio .top6 strong {
+    display: none;
+  }
+  .studio .desk6 {
+    padding: 3px;
+    gap: 4px;
+  }
+}
+
+@container (min-width:700px) and (max-width:860px) {
+  .visualPane .profileBar span {
+    display: none;
+  }
+  .mode-timeline .profileBar {
+    padding-right: 355px;
+  }
+  .mode-timeline .profileBar .spacer {
+    display: none;
+  }
+  .mode-timeline .vbar.profileBar select:nth-child(2) {
+    min-width: 201px;
+    width: 201px;
+  }
+  .mode-timeline .profileBar button {
+    padding-inline: 3px;
+  }
+}
+@container (max-width:699px) {
+  .visualPane .vbar.profileBar select:nth-child(2) {
+    width: min(230px, 70cqw);
+  }
+}
+
+.deskRight > .fileTabs {
+  grid-area: 1/1;
+  align-self: start;
+  z-index: 1;
+  min-width: 0;
+  scrollbar-width: thin;
+}
+.deskRight:has(> .fileTabs) :is(.canvas, .visualPane) {
+  margin-top: 38px;
+}
+.deskRight .visual:fullscreen .visualPane {
+  margin-top: 0;
+}
+.deskRight:not(:has(.rightDock)) .canvas,
+.mode-gallery .visualPane {
+  grid-column: 1/-1;
+}
+.insTitle span {
+  max-width: 48%;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.shell .desk .insTitle h2 {
+  line-height: 1.35;
+}
+.arkMenu button {
+  overflow-wrap: anywhere;
+}
+.visualPane .vbar select {
+  font-weight: 500;
+}
+@container (max-width:619px) {
+  .visualPane .profileBar {
+    padding-right: 0 !important;
+  }
+}
+@container (min-width:700px) and (max-width:820px) {
+  .mode-timeline .visualPane .profileBar {
+    padding-right: 322px;
+  }
+  .mode-timeline .visualPane .vnav {
+    right: 7px;
+    gap: 0;
+  }
+  .mode-timeline .visualPane .stagebar {
+    right: 170px;
+    gap: 0;
+  }
+  .mode-timeline .visualPane .stagebar button {
+    padding-inline: 3px;
+  }
+}
+
+.visualPane .vbar.profileBar select:nth-child(2) {
+  min-width: min(240px, 70cqw);
+  width: min(240px, 70cqw);
+  flex: none;
+}
+@container (min-width:700px) and (max-width:825px) {
+  .mode-timeline .visualPane .profileBar {
+    padding-right: 350px;
+  }
+  .mode-timeline .profileBar select:first-child {
+    max-width: 60px;
+  }
+}
+
+.search input:focus-visible {
+  outline: none;
+}
+.studio .source6 > .row6:first-child {
+  flex-wrap: wrap;
+}
+.studio .source6 > .row6:first-child button {
+  flex: none;
+}
+@media (max-width: 680px) {
+  .studioLeftDock {
+    min-width: 174px;
+  }
+  .studioRightDock {
+    min-width: 210px;
+  }
+}
+:root .deskRight .visualPane .profileBar {
+  align-content: center;
+}
+.visualPane:has(.profileBar) .vnav span.minus {
+  max-width: 320px;
+  min-width: 160px;
+  box-shadow: var(--low);
+}
+@media (min-width: 1450px) {
+  .treeView button {
+    font-size: 15px;
+  }
+  .inspect,
+  .inspect button,
+  .meta,
+  .miniDiff code {
+    font-size: 14px;
+  }
+  .visualPane .vbar :is(select, button) {
+    font-size: 13px;
+  }
+  .insTitle span {
+    font-size: 13px;
+  }
+  .inspect button.insName {
+    padding-block: 14px;
+  }
+  .inspect details {
+    padding-block: 12px;
+  }
+  .treeHead {
+    min-height: 46px;
+  }
+  .treeView button {
+    gap: 7px;
+  }
+  .treeView {
+    --row: 31px;
+  }
+  :root[data-density="compact"] .treeView {
+    --row: 25px;
+  }
+  :root[data-density="roomy"] .treeView {
+    --row: 34px;
+  }
+}
+
+.arkMenu button.restoreAction {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@container (min-width:700px) and (max-width:755px) {
+  .mode-timeline .visualPane .profileBar select:first-child {
+    max-width: 54px;
+  }
+  .mode-timeline .visualPane .profileBar {
+    padding-right: 330px;
+  }
+  .mode-timeline .visualPane .stagebar {
+    right: 163px;
+  }
+}
+
+dialog:has(.commands) {
+  width: min(580px, 94vw);
+  max-width: 94vw;
+  overflow-x: hidden;
+}
+.commands,
+.commands .search,
+.commands .search input {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+.commands > div {
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+.commands button > span {
+  min-width: 0;
+}
+.commands .keys {
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+  flex: none;
+}
+.commands .keys kbd {
+  margin: 0;
+  padding: 2px 6px;
+  font: 12px var(--font-code);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  background: var(--raised);
+  border-radius: 5px;
+}
+.commands .current svg {
+  color: var(--accent);
+}
+.shell .variantGrid .cover {
+  height: auto;
+  aspect-ratio: 16/9;
+  width: 100%;
+  border-radius: 12px 12px 0 0;
+}
+.shell .variantBody {
+  padding: 14px;
+  gap: 7px;
+}
+.shell .variantBody code,
+.gitDock code {
+  color: var(--dim);
+  font-size: 12px;
+}
+.shell .gitDetail,
+.shell .gitCenter {
+  border-radius: 12px;
+  box-shadow: var(--low);
+  background: var(--panel);
+}
+@media (max-width: 1479px) {
+  .shell:not(.forceRight) .mode-compare .rightDock {
+    display: none;
+  }
+  .shell:not(.forceRight) .mode-compare {
+    column-gap: 0;
+  }
+  .mode-compare .visualPane .stagebar,
+  .mode-compare .visualPane .meter {
+    min-height: 28px;
+    padding: 2px 6px;
+    gap: 4px;
+    box-shadow: none;
+  }
+  .mode-compare .visualPane .stagebar button {
+    padding: 3px 6px;
+    min-height: 26px;
+  }
+  .mode-compare .visualPane .stage {
+    gap: 2px;
+  }
+  .mode-compare .visualPane .meter code {
+    font-size: 11px;
+  }
+}
+@media (max-width: 1024px) {
+  .treeView button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .treeView svg {
+    width: 14px;
+    height: 14px;
+  }
+  .mode-compare .stagebar,
+  .mode-compare .meter {
+    flex-wrap: wrap;
+  }
+}
+.mode-compare {
+  --rail-size: clamp(178px, 24vh, 255px);
+}

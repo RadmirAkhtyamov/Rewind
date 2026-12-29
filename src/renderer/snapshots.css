@@ -1,0 +1,150 @@
+body {
+  overflow: clip;
+}
+.quota {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.quota progress {
+  flex: 1;
+  height: 8px;
+  accent-color: var(--accent);
+}
+dialog {
+  width: min(490px, 80vw);
+  max-height: 85vh;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: 0 20px 70px #0005;
+}
+dialog::backdrop {
+  background: #08091099;
+}
+.dialogTitle,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dialogTitle h3,
+.prefs .dialogTitle h3 {
+  margin: 0;
+  font-size: 17px;
+}
+.actions {
+  justify-content: flex-end;
+}
+dialog code,
+.prefs > code {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  color: var(--dim);
+  margin-top: 8px;
+}
+dialog p,
+.maintenance p {
+  font-size: 13px;
+}
+.timeline .noteForm {
+  display: grid;
+  gap: 14px;
+}
+.noteForm label {
+  display: grid;
+  gap: 6px;
+  color: var(--dim);
+  font-size: 13px;
+}
+.noteForm input,
+.noteForm textarea,
+.files .fileSearch {
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+}
+.noteForm textarea {
+  height: 134px;
+  resize: vertical;
+  font: inherit;
+  line-height: 1.55;
+}
+.noteForm p {
+  margin: 0;
+}
+.noteForm .primary {
+  justify-self: end;
+}
+.files .fileSearch {
+  width: calc(100% - 14px);
+  margin: 7px;
+}
+.strip button {
+  margin-left: auto;
+  padding: 5px;
+  font-size: 12px;
+}
+.events,
+.ids {
+  max-height: 45vh;
+  overflow: auto;
+  margin-top: 12px;
+}
+.events button {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 12px 4px;
+  justify-content: start;
+}
+.events strong {
+  margin-left: auto;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: var(--text);
+  font-weight: 500;
+}
+.ids {
+  font:
+    12px "JetBrains Mono",
+    monospace;
+  line-height: 1.8;
+  background: var(--bg);
+  padding: 10px;
+  max-height: 120px;
+  user-select: text;
+}
+.maintenance > button {
+  margin-top: 16px;
+  border-color: var(--line);
+  color: var(--text);
+}
+.maintenance .danger {
+  color: #fff;
+  background: #b63741;
+}
+.maintenance .danger:hover:not(:disabled) {
+  color: white;
+  background: #ce404c;
+}
+@media (max-width: 1020px) {
+  .strip button {
+    font-size: 0;
+    gap: 0;
+  }
+  .strip {
+    padding: 0 8px;
+    gap: 6px;
+  }
+  .timeline .export {
+    gap: 4px;
+  }
+}

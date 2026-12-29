@@ -1,0 +1,74 @@
+{
+  "name": "rewind",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local snapshot history for developers",
+  "author": "Radmir Akhtyamov",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "tsc --noEmit && electron-vite build",
+    "start": "electron .",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test:providers": "node tests/provider-ui.mjs",
+    "test:component-restore": "node tests/component-restore-ui.mjs",
+    "test:safe-apply": "node tests/component-restore-ui.mjs --safe-apply",
+    "test:regression": "node tests/regression-ui.mjs",
+    "test:picker": "node tests/picker-ui.mjs",
+    "test:picker-bench": "node --expose-gc tests/picker-bench.mjs",
+    "test:ai": "node tests/ai-ui.mjs",
+    "test:ai-bench": "node tests/ai-bench.mjs",
+    "test:audit": "node tests/audit.mjs",
+    "test:performance": "node tests/performance.mjs",
+    "test:capture": "node tests/capture.mjs",
+    "test:visual": "node tests/visual-ui.mjs",
+    "test:ui": "node tests/ui.mjs",
+    "test:studio": "node tests/studio.mjs",
+    "test:branches": "node tests/branches-ui.mjs",
+    "test:machine": "node tests/machine.mjs",
+    "test:upgrade": "node tests/upgrade.mjs",
+    "pack": "npm run build && node scripts/pack.mjs"
+  },
+  "build": {
+    "appId": "dev.rewind.app",
+    "productName": "Rewind",
+    "files": [
+      "out/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "signAndEditExecutable": false,
+      "signExecutable": false
+    }
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "diff": "^9.0.0",
+    "highlight.js": "^11.12.0",
+    "ignore": "^7.0.17",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "parse5": "^8.1.1",
+    "playwright": "^1.66.0",
+    "postcss": "^8.5.35",
+    "postcss-scss": "^4.0.9",
+    "prettier": "^3.10.2",
+    "resedit": "1.7.2",
+    "ts-parser": "npm:typescript@^5.9.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

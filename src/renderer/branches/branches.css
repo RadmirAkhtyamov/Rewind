@@ -1,0 +1,529 @@
+.projectModes {
+  display: flex;
+  gap: 4px;
+  flex: none;
+  letter-spacing: normal;
+}
+header:has(.projectModes) > span:first-child {
+  overflow: hidden;
+  white-space: nowrap;
+  min-width: 0;
+  margin-right: 10px;
+}
+.branches,
+.gitDetail,
+.branchSide,
+.variantBody,
+.variantCard,
+.variantDialog[open] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.branches {
+  padding: 10px 18px 12px;
+  gap: 9px;
+  flex: 1;
+  overflow: auto;
+}
+.branches .branchBar {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  min-height: 41px;
+  flex: none;
+}
+.branches .vbar button,
+.projectModes button {
+  font-size: 12px;
+  padding: 7px 9px;
+  gap: 6px;
+}
+.branches button svg {
+  width: 15px;
+  height: 15px;
+}
+.branches .vbar strong,
+.branches .vbar span,
+.eventStrip strong,
+.eventStrip span,
+.branchSide span,
+.variantBody code,
+.ancestry {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.branchBar > strong {
+  max-width: 29%;
+}
+.branches .vbar strong {
+  font-size: 14px;
+}
+.branches .error {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.gitCenter {
+  display: flex;
+  gap: 12px;
+  min-height: 245px;
+  flex: 1;
+}
+.gitDetail {
+  flex: 1;
+  gap: 8px;
+}
+.gitDetail .stage {
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.branchSide {
+  width: clamp(170px, 20%, 295px);
+  max-width: 35%;
+  min-width: 150px;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  padding-right: 10px;
+  resize: horizontal;
+  gap: 3px;
+}
+.branchSide button {
+  font-size: 12px;
+  justify-content: flex-start;
+  gap: 7px;
+  width: 100%;
+  padding: 7px 6px;
+  flex: none;
+}
+.branchSide code {
+  color: var(--green);
+  font-size: 11px;
+  white-space: pre;
+}
+.branchSide code.minus {
+  color: var(--red);
+}
+.branchSide h4 {
+  margin: 14px 5px 6px;
+  font-size: 10px;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.branchSide p {
+  margin: 6px;
+}
+.eventInfo {
+  background: var(--side);
+  border: 1px solid var(--line);
+  padding: 7px 11px;
+  border-radius: 8px;
+  max-height: 138px;
+  overflow: auto;
+  flex: none;
+}
+.eventInfo .vbar {
+  min-height: 30px;
+}
+.eventInfo strong {
+  flex: 1;
+  user-select: text;
+}
+.eventInfo .eventMeta {
+  gap: 9px;
+}
+.eventInfo .eventMeta select {
+  max-width: 190px;
+  padding: 4px 6px;
+}
+.eventInfo .eventMeta span {
+  max-width: 25%;
+  user-select: text;
+}
+.eventInfo details {
+  cursor: pointer;
+  white-space: pre-wrap;
+  user-select: text;
+  color: var(--dim);
+  font-size: 12px;
+}
+.eventInfo code,
+.eventInfo .hashCopy {
+  color: var(--accent);
+  font:
+    11px "JetBrains Mono",
+    monospace;
+}
+.eventTools input {
+  width: clamp(160px, 24%, 320px);
+  font-size: 12px;
+}
+.eventStrip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  min-height: 116px;
+  flex: none;
+  padding: 2px 0 6px;
+}
+.eventStrip button {
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--green);
+  flex: none;
+  width: 186px;
+  height: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  background: var(--side);
+  padding: 9px 10px 5px;
+  gap: 6px;
+  justify-content: space-between;
+}
+.eventStrip button.commit {
+  border-top-color: #a68afa;
+}
+.eventStrip button.disk {
+  border-top-color: #51abf6;
+}
+.eventStrip button.current {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.eventStrip button > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--dim);
+  font-size: 11px;
+  height: 22px;
+}
+.eventStrip button > div:last-child {
+  height: 28px;
+}
+.eventStrip strong {
+  font-weight: 550;
+  font-size: 13px;
+}
+.eventStrip code {
+  font:
+    11px "JetBrains Mono",
+    monospace;
+  color: var(--text);
+}
+.eventStrip .thumb {
+  width: 44px;
+  height: 28px;
+  margin-left: auto;
+  border-radius: 3px;
+}
+.eventStrip .shot svg {
+  color: var(--green);
+}
+.eventStrip .commit svg,
+.gitColor {
+  color: var(--accent);
+}
+.eventStrip .disk svg {
+  color: #51abf6;
+}
+.repoMessage,
+.transferHint {
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--dim);
+  font-size: 12px;
+}
+.turning {
+  animation: rotate-icon 1.4s linear infinite;
+}
+@keyframes rotate-icon {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.refDiff .files {
+  width: 25%;
+  min-width: 155px;
+}
+.refDiff .files > input {
+  width: calc(100% - 16px);
+  font-size: 12px;
+  margin: 9px 8px;
+  padding: 6px 8px;
+}
+.refDiff .files .strip {
+  font-size: 11px;
+  justify-content: flex-start;
+}
+.refDiff .strip span {
+  color: var(--dim);
+  margin-left: auto;
+}
+.fileStats {
+  font:
+    11px "JetBrains Mono",
+    monospace;
+  white-space: nowrap;
+}
+.refDiff .strip code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 6px;
+}
+.refDiff .transferAction {
+  margin: 0 8px 8px;
+  width: calc(100% - 16px);
+  border-radius: 6px;
+  justify-content: center;
+}
+.variantGrid {
+  display: grid;
+  grid-auto-rows: max-content;
+  grid-template-columns: repeat(auto-fill, minmax(min(295px, 100%), 1fr));
+  align-content: start;
+  align-items: stretch;
+  overflow: auto;
+  gap: 14px;
+  padding: 3px 4px 24px;
+}
+.variantCard {
+  border-radius: 9px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  position: relative;
+}
+.variantCard:hover {
+  border-color: var(--tint);
+}
+.variantGrid .cover {
+  background: var(--side);
+  height: 145px;
+  border-radius: 8px 8px 0 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--dim);
+  flex: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  flex-direction: column;
+}
+.variantGrid .cover:disabled {
+  opacity: 0.83;
+}
+.variantGrid .cover .thumb {
+  height: 100%;
+  width: 100%;
+  background: var(--side);
+}
+.variantGrid .cover > svg {
+  width: 32px;
+  height: 32px;
+  color: var(--tint);
+  stroke-width: 1.35;
+}
+.variantBody > * {
+  flex-shrink: 0;
+}
+.variantBody {
+  padding: 10px 13px 12px;
+  gap: 8px;
+  flex: 1;
+}
+.variantBody i {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  background: var(--tint);
+  flex: none;
+}
+.variantBody .badge {
+  color: var(--accent);
+  background: var(--soft);
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+.variantBody .vbar {
+  flex-wrap: nowrap;
+}
+.variantBody code,
+.variantBody p,
+.ancestry,
+.variantBody .ok,
+.variantBody .pending,
+.variantStats {
+  font-size: 11px;
+  color: var(--dim);
+  margin: 0;
+  line-height: 1.5;
+}
+.ancestry svg {
+  width: 13px;
+  height: 13px;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.variantBody p {
+  overflow-wrap: anywhere;
+  max-height: 50px;
+  overflow: auto;
+  font-size: 12px;
+}
+.variantBody code {
+  user-select: text;
+}
+.variantBody .ok {
+  color: var(--green);
+}
+.variantBody .pending {
+  color: #dc9538;
+}
+.variantStats {
+  margin-top: auto;
+}
+.cardControls {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.variantGrid.tree {
+  grid-template-columns: 1fr;
+  padding-left: 9px;
+}
+.tree .variantCard {
+  flex-direction: row;
+  border-left: 3px solid var(--tint);
+}
+.tree .cover {
+  width: 23%;
+  height: 155px;
+  align-self: center;
+  border-radius: 6px 0 0 6px;
+  border: 0;
+}
+.tree .limb {
+  position: absolute;
+  left: -26px;
+  top: 15px;
+  color: var(--dim);
+}
+.tree .cover img {
+  max-height: 180px;
+}
+.variantDialog {
+  width: min(495px, 90vw);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text);
+  padding: 20px;
+  gap: 13px;
+  max-height: 90vh;
+  overflow: auto;
+  font-size: 13px;
+}
+.variantDialog textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+.variantDialog .swatch {
+  height: 23px;
+  width: 23px;
+  padding: 0;
+  border-radius: 50%;
+}
+.variantDialog .picked {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+.variantDialog .chooseFolder {
+  background: var(--hover);
+  justify-content: flex-start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.variantDialog p {
+  margin: 0;
+  font-size: 12px;
+}
+.variantDialog code,
+.variantDialog p {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  user-select: text;
+}
+.variantDialog .vbar {
+  gap: 10px;
+}
+.variantDialog input[type="color"] {
+  width: 38px;
+  padding: 1px;
+}
+.branchMenu {
+  z-index: 10;
+  min-width: 192px;
+  width: 225px;
+  transform: none;
+}
+.manager .stage {
+  min-height: 240px;
+}
+.frameChoice label {
+  flex: 1;
+}
+.frameChoice select {
+  flex: 1;
+  max-width: none;
+}
+@media (max-width: 1150px) {
+  .branches {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .branches .vbar button,
+  .projectModes button {
+    padding: 5px 6px;
+    font-size: 11px;
+  }
+  .gitCenter {
+    gap: 6px;
+  }
+  .branchSide {
+    width: 155px;
+  }
+  .eventStrip {
+    min-height: 98px;
+  }
+  .eventStrip button {
+    height: 89px;
+    width: 156px;
+    padding: 5px 7px;
+    gap: 4px;
+  }
+  .eventInfo .eventMeta select {
+    max-width: 130px;
+  }
+  .refDiff .strip {
+    padding: 0 6px;
+    height: 34px;
+  }
+  .eventInfo .eventMeta {
+    gap: 4px;
+  }
+  .refDiff .diffTools {
+    flex-wrap: wrap;
+  }
+  .branches .vbar select {
+    max-width: 150px;
+  }
+  .variantGrid {
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  }
+}

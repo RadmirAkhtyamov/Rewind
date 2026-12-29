@@ -1,0 +1,444 @@
+.visual {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  gap: 7px;
+  padding: 12px 18px;
+  background: var(--bg);
+  overflow: auto;
+}
+.visual:fullscreen {
+  height: 100vh;
+  width: 100vw;
+}
+.vbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.vbar .spacer {
+  flex: 1;
+}
+.vbar button,
+.vbar select,
+.visualSettings input {
+  padding: 7px 10px;
+  font-size: 12px;
+  gap: 6px;
+}
+.vbar svg {
+  width: 15px;
+  height: 15px;
+}
+.vbar span,
+.meter code {
+  font-size: 11px;
+  color: var(--dim);
+}
+.vbar .ok {
+  color: var(--green);
+}
+.vbar .minus,
+.meter strong {
+  color: var(--red);
+}
+.vbar select {
+  max-width: 250px;
+}
+.vbar input[type="range"] {
+  width: 100px;
+}
+.vnav {
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line);
+}
+.vnav button {
+  font-weight: 560;
+}
+.visualEmpty > svg,
+.visualWork .empty > svg {
+  width: 48px;
+  height: 48px;
+  stroke-width: 1.2;
+  color: var(--accent);
+}
+.visualEmpty h2 {
+  color: var(--text);
+  margin: 18px 0 0;
+}
+.visualWork {
+  display: flex;
+  min-height: 208px;
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.inspector {
+  width: 210px;
+  min-width: 150px;
+  max-width: 42%;
+  resize: horizontal;
+  overflow: auto;
+  background: var(--side);
+  border-right: 1px solid var(--line);
+  padding: 12px;
+}
+.inspector h3 {
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+.inspector code,
+.storageLine code {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  color: var(--dim);
+}
+.stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  background: var(--side);
+}
+.stagebar,
+.meter {
+  padding: 3px 8px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.stagebar button {
+  padding: 5px 8px;
+}
+.stageDirections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.stageHint {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.meter {
+  padding-block: 7px;
+  gap: 10px;
+}
+.meter label {
+  gap: 7px;
+  font-size: 11px;
+}
+.viewport {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  flex: 1;
+  cursor: grab;
+  min-height: 0;
+}
+.viewport:active {
+  cursor: grabbing;
+}
+.viewport:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--text);
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .viewport:focus-visible::after {
+    border-color: Highlight;
+  }
+}
+.viewport > p {
+  margin: auto;
+}
+.viewport img {
+  display: block;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-width: 0;
+  animation: frame-in 0.1s ease-out;
+}
+@keyframes frame-in {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.viewport .above {
+  position: absolute;
+  inset: 0;
+}
+.viewport .half {
+  width: 50%;
+  overflow: hidden;
+}
+.half + .half {
+  border-left: 1px solid var(--line);
+}
+.divider {
+  cursor: ew-resize;
+  position: absolute;
+  inset-block: 0;
+  width: 20px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    transparent 9px,
+    #fff 9px,
+    #fff 11px,
+    transparent 11px
+  );
+  filter: drop-shadow(0 1px 3px #0005);
+}
+.divider:after {
+  content: "↔";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  color: #23262d;
+  font-size: 18px;
+  padding: 4px 6px;
+  border-radius: 20px;
+}
+.film .track {
+  height: 145px;
+}
+.film .track button {
+  padding: 5px 6px;
+  gap: 4px;
+}
+.film .track button small {
+  display: none;
+}
+.film .track button .thumb,
+.thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hover);
+  overflow: hidden;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  color: var(--dim);
+  font-size: 11px;
+}
+.film .track button .thumb {
+  flex: 1;
+}
+.thumb img {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.film .tip .thumb {
+  height: 120px;
+  margin-bottom: 8px;
+}
+.film .tip {
+  max-height: 340px;
+}
+.gallery {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  padding-right: 6px;
+}
+.gallery h3 {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+.gallery h3 em {
+  color: var(--dim);
+  margin: 0;
+}
+.photos {
+  display: grid;
+  gap: 12px;
+}
+.photos article {
+  min-width: 0;
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0;
+  padding: 7px;
+  content-visibility: auto;
+}
+.photos article.chosen,
+.photos article:hover {
+  border-color: var(--accent);
+}
+.photos button.photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  aspect-ratio: 16/9;
+  border: 0;
+}
+.photos article > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  padding: 4px 4px 0;
+}
+.photos article > div button {
+  padding: 5px;
+}
+.photos article > code {
+  display: block;
+  color: var(--dim);
+  font-size: 11px;
+  padding: 0 4px 5px;
+  text-overflow: ellipsis;
+}
+.photos .choose,
+.photos .heart {
+  position: absolute;
+  top: 13px;
+  padding: 5px;
+  border-radius: 5px;
+  background: #14151bdb;
+  color: white;
+  min-width: 28px;
+  min-height: 28px;
+}
+.photos .choose {
+  left: 13px;
+}
+.photos .chosen .choose {
+  background: #7c4be5;
+}
+.photos .heart {
+  right: 13px;
+}
+.galleryMenu {
+  transform: none;
+}
+.visualSettings {
+  width: min(650px, 90vw);
+  font-size: 13px;
+}
+.visualSettings p svg {
+  vertical-align: middle;
+}
+.visualSettings > label,
+.visualSettings > .vbar,
+.visualSettings > .deviceList {
+  margin-bottom: 14px;
+}
+.visualSettings input[type="checkbox"] {
+  accent-color: #8754ed;
+}
+.visualSettings input[aria-label="URL"] {
+  flex: 1;
+}
+.visualSettings textarea {
+  margin: 0;
+  height: 65px;
+  flex: 1;
+}
+.visualSettings input[type="number"] {
+  width: 88px;
+}
+.deviceList {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.deviceList label {
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.deviceList label:has(:checked) {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.deviceList code {
+  font-size: 10px;
+}
+.storageLine {
+  border-top: 1px solid var(--line);
+  padding-block: 12px;
+}
+.storageLine code {
+  max-height: 90px;
+  overflow: auto;
+}
+@media (max-height: 705px) {
+  .visual {
+    padding: 6px 12px;
+    gap: 4px;
+  }
+  .film .track {
+    height: 110px;
+  }
+  .film .track button > span:not(.thumb) {
+    display: none;
+  }
+  .vbar button,
+  .vbar select {
+    padding-block: 4px;
+  }
+}
+@media (max-width: 1110px) {
+  .visual {
+    padding-inline: 8px;
+  }
+  .vbar {
+    gap: 3px;
+  }
+  .vbar button {
+    padding: 5px 6px;
+  }
+  .vbar select {
+    max-width: 170px;
+  }
+  .vbar input[type="range"] {
+    width: 70px;
+  }
+  .vnav button {
+    font-size: 11px;
+  }
+}
+.profileBar select[aria-label="Profile"],
+.galTools select[aria-label="Resolution"] {
+  max-width: 245px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewport img {
+    animation: none;
+  }
+}

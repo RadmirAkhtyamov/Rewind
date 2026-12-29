@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+  <Product Id="*" Name="$(var.ProductName)" UpgradeCode="B2B17052-5A96-472E-B5D2-B9C0F36C8A34"
+           Version="$(var.Version)" Language="1033" Codepage="1251" Manufacturer="Radmir Akhtyamov">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser"/>
+    <MajorUpgrade Schedule="afterInstallExecute" AllowSameVersionUpgrades="yes"
+      DowngradeErrorMessage="A newer version of $(var.ProductName) is already installed. / Уже установлена более новая версия $(var.ProductName)."/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="mszip"/>
+    <Property Id="MSIRESTARTMANAGERCONTROL" Value="DisableShutdown"/>
+    <Property Id="MSIDISABLERMRESTART" Value="1"/>
+    <Property Id="REBOOT" Value="ReallySuppress"/>
+    <Property Id="ARPNOMODIFY" Value="1"/>
+    <Condition Message="Run this installer for the current Windows user. / Запустите установщик для текущего пользователя Windows.">NOT ALLUSERS</Condition>
+
+    <util:CloseApplication Id="DetectApp" Target="$(var.ProductName).exe" Property="REWIND_RUNNING" RebootPrompt="no"/>
+    <?if $(var.ProductName) = "Rewind" ?>
+    <util:CloseApplication Id="DetectLegacyApp" Target="ARK-Rewind.exe" Property="LEGACY_RUNNING" RebootPrompt="no"/>
+    <?endif?>
+    <CustomAction Id="ArkInUse" Error="Close $(var.ProductName) and try again. / Закройте $(var.ProductName) и повторите установку."/>
+    <InstallExecuteSequence>
+      <Custom Action="WixCloseApplications" Before="ArkInUse">NOT UPGRADINGPRODUCTCODE</Custom>
+      <Custom Action="ArkInUse" Before="InstallValidate">(REWIND_RUNNING OR LEGACY_RUNNING) AND NOT UPGRADINGPRODUCTCODE</Custom>
+    </InstallExecuteSequence>
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="ArkAppDir" Name="$(var.ProductName)"/>
+      </Directory>
+      <Directory Id="ProgramMenuFolder"/>
+    </Directory>
+    <DirectoryRef Id="ProgramMenuFolder">
+      <Component Id="StartMenu" Guid="$(var.ShortcutGuid)">
+        <Shortcut Id="ArkShortcut" Name="$(var.ProductName)" Target="[ArkAppDir]$(var.ProductName).exe" WorkingDirectory="ArkAppDir">
+          <ShortcutProperty Key="System.AppUserModel.ID" Value="$(var.AppId)"/>
+        </Shortcut>
+        <RegistryValue Root="HKCU" Key="$(var.RegistryKey)" Name="StartMenu" Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+    <Feature Id="Application" Title="$(var.ProductName)" Level="1" Absent="disallow">
+      <ComponentGroupRef Id="ApplicationFiles"/>
+      <ComponentRef Id="StartMenu"/>
+    </Feature>
+
+    <UIRef Id="ArkInstallerUI"/>
+  </Product>
+</Wix>

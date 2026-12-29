@@ -1,0 +1,155 @@
+.regression {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  padding: clamp(12px, 2vw, 32px);
+  display: grid;
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: var(--s4);
+}
+.regression h1,
+.regression h2,
+.regression p {
+  margin: 0;
+}
+.regression h1 {
+  font-size: var(--page);
+}
+.regression h2 {
+  font-size: var(--heading);
+}
+.regHeader,
+.regression .regReport > header {
+  position: static;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  letter-spacing: normal;
+}
+.regGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+  gap: var(--s4);
+}
+.regPanel {
+  min-width: 0;
+  overflow: visible;
+  display: grid;
+  justify-items: start;
+  gap: var(--s3);
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  background: var(--panel);
+}
+.regActions,
+.regRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--s2);
+}
+.regRow {
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+.regControls label {
+  display: grid;
+  color: var(--dim);
+  gap: var(--s1);
+  min-width: 0;
+  max-width: 100%;
+}
+.regControls input,
+.regControls select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--control);
+}
+.regression button {
+  min-height: var(--control);
+  white-space: normal;
+}
+.regOrigin,
+.regSummary,
+.regStepLabel code {
+  overflow-wrap: anywhere;
+}
+.regSteps {
+  width: 100%;
+  margin: 0;
+  padding-inline-start: var(--s6);
+}
+.regSteps li {
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--line);
+}
+.regSteps li::marker {
+  color: var(--muted);
+}
+.regStepLabel {
+  display: grid;
+  gap: var(--s1);
+  min-width: 0;
+}
+.regStepLabel code,
+.regReport header p,
+.regReport li p {
+  color: var(--dim);
+}
+.regReport li p,
+.regFrameActions {
+  margin-top: var(--s2);
+}
+.regOutcome,
+.regMessage {
+  font-weight: 600;
+}
+.regMessage,
+[data-outcome="passed"] > .regRow > .regOutcome,
+.regOutcome[data-outcome="passed"] {
+  color: var(--green);
+}
+[data-outcome="functional"] > .regRow > .regOutcome,
+.regOutcome[data-outcome="functional"] {
+  color: var(--red);
+}
+[data-outcome="visual"] > .regRow > .regOutcome,
+[data-outcome="unavailable"] > .regRow > .regOutcome,
+.regOutcome[data-outcome="visual"],
+.regOutcome[data-outcome="unavailable"] {
+  color: var(--warning);
+}
+.regFrames {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+  margin-top: var(--s3);
+}
+.regFrames figure {
+  margin: 0;
+  padding: var(--s2);
+  border-radius: var(--r);
+  background: var(--raised);
+}
+.regFrames img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  display: block;
+  margin-top: var(--s2);
+}
+.regConfirm {
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s4);
+}
+.regConfirm button {
+  justify-self: start;
+}

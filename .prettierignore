@@ -1,0 +1,3 @@
+# WiX XML uses the same extension as WeChat scripts.
+scripts/installer.wxs
+scripts/installer.wxl
